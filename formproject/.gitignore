@@ -1,0 +1,13 @@
+# Node
+node_modules/
+
+# Angular
+dist/
+.angular/
+
+# Environment
+.env
+
+# OS
+Thumbs.db
+.DS_Store

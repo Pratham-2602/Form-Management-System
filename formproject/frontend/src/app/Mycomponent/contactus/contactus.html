@@ -1,0 +1,129 @@
+<form
+  [formGroup]="contactForm"
+  (ngSubmit)="onSubmit()"
+  class="p-4 border rounded w-50 mx-auto"
+  novalidate
+>
+  <!-- First Name -->
+  <div class="mb-3">
+    <label>First Name</label>
+    <input type="text" formControlName="firstName" class="form-control" />
+    <div class="text-danger" *ngIf="f['firstName'].touched && f['firstName'].invalid">
+      <small *ngIf="f['firstName'].errors?.['required']">First Name is required.</small>
+      <small *ngIf="f['firstName'].errors?.['minlength']">Minimum 3 characters required.</small>
+      <small *ngIf="f['firstName'].errors?.['pattern']">Letters only.</small>
+    </div>
+  </div>
+
+  <!-- Last Name -->
+  <div class="mb-3">
+    <label>Last Name</label>
+    <input type="text" formControlName="lastName" class="form-control" />
+    <div class="text-danger" *ngIf="f['lastName'].touched && f['lastName'].invalid">
+      <small *ngIf="f['flastName'].errors?.['required']">Last Name is required.</small>
+      <small *ngIf="f['lastName'].errors?.['minlength']">Minimum 3 characters required.</small>
+      <small *ngIf="f['lastName'].errors?.['pattern']">Letters only.</small>
+    </div>
+  </div>
+
+  <!-- Email -->
+ <div class="mb-3">
+  <label for="email">Email</label>
+  <input
+    type="email"
+    formControlName="email"
+    class="form-control"
+    id="email"
+    placeholder="Enter your email"
+  />
+
+  <!-- Required error -->
+  <div class="text-danger" *ngIf="f['email'].touched && f['email'].errors?.['required']">
+    <small>Email is required</small>
+  </div>
+
+  <!-- Invalid format error -->
+  <div class="text-danger" *ngIf="f['email'].touched && f['email'].errors?.['email']">
+    <small>Invalid email format</small>
+  </div>
+
+  <!-- Custom: Email already taken error -->
+  <div class="text-danger" *ngIf="f['email'].touched && f['email'].errors?.['emailTaken']">
+    <small>Email already exists</small>
+  </div>
+  <!-- Must be @gmail.com -->
+<div class="text-danger" *ngIf="f['email'].touched && f['email'].errors?.['notGmail']">
+  <small>Only Email addresses (ending with email.com) are allowed</small>
+</div>
+
+</div>
+
+
+
+
+  <!-- Notes -->
+  <div class="mb-3">
+    <label>Notes</label>
+    <textarea formControlName="notes" class="form-control"></textarea>
+  </div>
+
+  <!-- Gender -->
+  <div class="mb-3">
+    <label>Gender</label><br />
+    <input type="radio" value="Male" formControlName="gender" /> Male
+    <input type="radio" value="Female" formControlName="gender" /> Female
+    <div class="text-danger" *ngIf="f['gender'].touched && f['gender'].invalid">
+      Gender is required.
+    </div>
+  </div>
+
+  <!-- Agree Checkbox -->
+  <div class="form-check mb-3">
+    <input type="checkbox" formControlName="agree" class="form-check-input" />
+    <label class="form-check-label">I agree to the terms</label>
+    <div class="text-danger" *ngIf="f['agree'].touched && f['agree'].invalid">
+      You must agree before submitting.
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <button
+    class="btn btn-primary"
+    type="submit"
+    [disabled]="contactForm.invalid"
+  >
+    Submit
+  </button>
+</form>
+
+<hr>
+<h3 class="text-center">Submitted Users</h3>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email</th>
+      <th>Notes</th>
+      <th>Gender</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.firstName }}</td>
+      <td>{{ user.lastName }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.notes }}</td>
+      <td>{{ user.gender }}</td>
+      <td>
+        
+  <button (click)="onEdit(user)">Edit</button>
+  <button (click)="deleteUser(user.id)">Delete</button>
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+
